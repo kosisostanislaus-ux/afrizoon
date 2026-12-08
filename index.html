@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afrizoon · Procurement super agent for African commodities</title>
+<meta name="description" content="Afrizoon sources agro commodities and local products from farmers and SMEs in Nigeria and across Africa, then runs quality checks, warehousing, payment, documentation and logistics for buyers worldwide.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ========== Custom icon sprite (hand-drawn for Afrizoon) ========== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="arm">
+      <path d="M50 41V14" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M50 2c4.6 3.8 4.6 9.8 0 13.6-4.6-3.8-4.6-9.8 0-13.6z" fill="currentColor"/>
+      <path d="M0 0c-3.6-3-3.6-8.4 0-11.6 3.6 3.2 3.6 8.6 0 11.6z" fill="currentColor" transform="translate(50 29) rotate(-52)"/>
+      <path d="M0 0c-3.6-3-3.6-8.4 0-11.6 3.6 3.2 3.6 8.6 0 11.6z" fill="currentColor" transform="translate(50 29) rotate(52)"/>
+    </g>
+  </defs>
+  <symbol id="mark" viewBox="0 0 100 100">
+    <use href="#arm"/><use href="#arm" transform="rotate(60 50 50)"/><use href="#arm" transform="rotate(120 50 50)"/>
+    <use href="#arm" transform="rotate(180 50 50)"/><use href="#arm" transform="rotate(240 50 50)"/><use href="#arm" transform="rotate(300 50 50)"/>
+    <path d="M50 42.2l6.8 3.9v7.8L50 57.8l-6.8-3.9v-7.8z" fill="currentColor"/>
+  </symbol>
+
+  <!-- Service icons: 32 grid, 1.7 stroke, one lime accent shape each -->
+  <symbol id="i-sourcing" viewBox="0 0 32 32"><path d="M16 29.5s-9-7.6-9-14.3a9 9 0 0 1 18 0c0 6.7-9 14.3-9 14.3z"/><path d="M16 22v-7"/><path d="M16 15c0-3.2 2.1-4.9 5.3-4.9 0 3.2-2.1 4.9-5.3 4.9z" style="fill:var(--ia)"/><path d="M16 17.2c0-2.5-1.7-3.8-4.2-3.8 0 2.5 1.7 3.8 4.2 3.8z"/></symbol>
+  <symbol id="i-quality" viewBox="0 0 32 32"><circle cx="14" cy="14" r="9"/><path d="M20.6 20.6l7.4 7.4"/><path d="M10 14.2l2.8 2.8 5.2-5.4"/><path d="M25.5 3.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" style="fill:var(--ia);stroke:var(--ia)"/></symbol>
+  <symbol id="i-warehouse" viewBox="0 0 32 32"><path d="M3 13L16 5l13 8"/><path d="M6 11.5V28h20V11.5"/><path d="M10.5 28v-7.5h11V28"/><path d="M10.5 24.2h11"/><path d="M13.5 13.2h5v3.6h-5z" style="fill:var(--ia);stroke:var(--ia)"/></symbol>
+  <symbol id="i-escrow" viewBox="0 0 32 32"><path d="M16 3l10.5 4.2v8.2c0 6.6-4.5 11.4-10.5 14.1C10 26.8 5.5 22 5.5 15.4V7.2z"/><circle cx="16" cy="15.5" r="5" style="fill:var(--ia);stroke:var(--ia)"/><path d="M14 15.5h4M16 13.5v4" style="stroke:var(--ic-on,#17200D)"/></symbol>
+  <symbol id="i-docs" viewBox="0 0 32 32"><path d="M7.5 3h11.5l6 6v20h-17.5z"/><path d="M19 3v6h6"/><path d="M11.5 14.5h9M11.5 18.5h9M11.5 22.5h4"/><circle cx="21.5" cy="23.5" r="3.6" style="fill:var(--ia);stroke:var(--ia)"/></symbol>
+  <symbol id="i-ship" viewBox="0 0 32 32"><path d="M3 19.5h26l-3.6 6.5H6.6z"/><path d="M7 19.5v-5h6v5M13 19.5v-5h6M10 14.5v-4.2h6v4.2"/><path d="M19 19.5v-5h6v5z" style="fill:var(--ia);stroke:var(--ia)"/><path d="M3 29.5c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1 2 1 4 1"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 32 32"><path d="M8.5 5.5H7v23.5h18V5.5h-1.5"/><path d="M12 3.5h8v4h-8z"/><path d="M11 13.5h10M11 17.5h10M11 21.5h5"/><path d="M22 24c0-2.4 1.6-3.7 4-3.7 0 2.4-1.6 3.7-4 3.7z" style="fill:var(--ia);stroke:var(--ia)"/></symbol>
+  <symbol id="i-lab" viewBox="0 0 32 32"><path d="M12.5 3.5h7M14 3.5v8.3L7.2 25.2A2 2 0 0 0 9 28h14a2 2 0 0 0 1.8-2.8L18 11.8V3.5"/><path d="M10.4 20.5h11.2l2.3 5H8.1z" style="fill:var(--ia);stroke:var(--ia)"/></symbol>
+  <symbol id="i-moisture" viewBox="0 0 32 32"><path d="M16 3s9.5 10.2 9.5 16.4a9.5 9.5 0 0 1-19 0C6.5 13.2 16 3 16 3z"/><path d="M11.2 21.5a4.8 4.8 0 0 1 9.6 0"/><path d="M16 21.5l3-3.4"/><circle cx="16" cy="21.5" r="1.8" style="fill:var(--ia);stroke:var(--ia)"/></symbol>
+  <symbol id="i-sacks" viewBox="0 0 32 32"><path d="M4.5 28.5c-1.4-5.2.2-9.6 3.2-11.4L6.6 14h6.2l-1.1 3.1c3 1.8 4.6 6.2 3.2 11.4z"/><path d="M17 28.5c-1.4-5.2.2-9.6 3.2-11.4L19.1 14h6.2l-1.1 3.1c3 1.8 4.6 6.2 3.2 11.4z" style="fill:var(--ia);stroke:var(--ia)"/><path d="M10.6 12.5c-1.2-3.5.1-6.4 2.6-7.6L12.4 3h5.2l-.8 1.9c2.5 1.2 3.8 4.1 2.6 7.6"/></symbol>
+  <symbol id="i-track" viewBox="0 0 32 32"><circle cx="7" cy="25" r="3"/><path d="M10 25h7a4 4 0 0 0 0-8h-5a4 4 0 0 1 0-8h5" stroke-dasharray="2.4 2.6"/><path d="M24.5 14.5s-5-4.4-5-8a5 5 0 0 1 10 0c0 3.6-5 8-5 8z" style="fill:var(--ia);stroke:var(--ia)"/><circle cx="24.5" cy="6.6" r="1.6" style="stroke:var(--ic-on,#17200D)"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12.5"/><path d="M3.5 16h25M16 3.5c3.4 3.4 5 7.6 5 12.5s-1.6 9.1-5 12.5c-3.4-3.4-5-7.6-5-12.5s1.6-9.1 5-12.5z"/><circle cx="17.5" cy="14" r="2.6" style="fill:var(--ia);stroke:var(--ia)"/></symbol>
+  <symbol id="i-phyto" viewBox="0 0 32 32"><path d="M6 26C6 13.5 13.5 5 27 5c0 13.5-8.5 21-21 21z"/><path d="M6 26l13-13"/><path d="M15 20.5c3.4 0 6-1 7.8-2.9" style="stroke:var(--ia)"/><circle cx="23" cy="10" r="2.2" style="fill:var(--ia);stroke:var(--ia)"/></symbol>
+  <symbol id="i-box" viewBox="0 0 32 32"><path d="M4 10l12-6 12 6v13l-12 6-12-6z"/><path d="M4 10l12 6 12-6M16 16v13"/><path d="M10 7l12 6v4.5l-3 1.5V14.5L7 8.5z" style="fill:var(--ia);stroke:var(--ia)"/></symbol>
+  <symbol id="i-agent" viewBox="0 0 32 32"><circle cx="16" cy="11" r="4.5"/><path d="M8 27.5c0-4.6 3.6-8.3 8-8.3s8 3.7 8 8.3"/><path d="M8.5 9.5L5 13M23.5 9.5L27 13" stroke-dasharray="2 2"/><circle cx="4.5" cy="15" r="2.3" style="fill:var(--ia);stroke:var(--ia)"/><circle cx="27.5" cy="15" r="2.3" style="fill:var(--ia);stroke:var(--ia)"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 32 32"><circle cx="16" cy="18" r="10.5"/><path d="M13 3.5h6M16 3.5v4"/><path d="M16 18V12" /><path d="M16 18l4.4 2.6"/><path d="M16 18 L16 7.5 A10.5 10.5 0 0 1 25.6 14z" style="fill:var(--ia);stroke:none;opacity:.9"/><circle cx="16" cy="18" r="1.4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 32 32"><path d="M8 24L24 8M11 8h13v13"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 32 32"><path d="M16 7v18M7 16h18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 32 32"><path d="M7 16.5l6 6 12-13"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 32 32"><path d="M5 27l1.7-5.4A11 11 0 1 1 11 26z"/><path d="M12 11.5c0 4.7 3.8 8.5 8.5 8.5l1.5-2.4-2.7-1.4-1.3 1.2c-1.6-.7-2.8-1.9-3.4-3.4l1.2-1.3-1.4-2.7z" style="fill:var(--ia);stroke:var(--ia)"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="18" rx="3"/><path d="M5 9l11 8.5L27 9" style="stroke:var(--ia)"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 32 32"><path d="M16 29s-9-7.6-9-14.3a9 9 0 0 1 18 0C25 21.4 16 29 16 29z"/><circle cx="16" cy="14.5" r="3.4" style="fill:var(--ia);stroke:var(--ia)"/></symbol>
+
+  <!-- Commodity glyphs -->
+  <symbol id="p-ginger" viewBox="0 0 32 32"><path d="M4.5 21.5c0-3.2 2.6-4.8 5.2-4.2l1-4.6c.5-2.1 3.5-2 3.7.1l.3 3.4 2.6-5.6c.9-2 3.8-1.4 3.7.8l-.3 5.2 2.9-2c1.8-1.2 4 .7 3 2.6l-2 3.6c2 .5 3.1 2.1 2.6 4.1-.6 2.4-3.1 3.1-5.1 2.6H9.9c-3.1 0-5.4-2-5.4-6z"/><path d="M12 22l1 2.2M18.5 20.3l.6 2.3"/><path d="M20 10.6c-.2-3 1.4-5 4.4-5.6.2 3-1.4 5-4.4 5.6z" style="fill:var(--ia);stroke:var(--ia)"/></symbol>
+  <symbol id="p-charcoal" viewBox="0 0 32 32"><path d="M3.5 26.5l3.8-8.2 7.4-2.1 4 5.1-2.1 5.2z"/><path d="M17 26.5l2.6-7.2 6.2-2.7 3.4 5.8-2.6 4.1z"/><path d="M8.5 22.5l3.5-1.5 2 2.5" /><path d="M13 12.5c-1.8-1.8 1.4-3.4 0-5.8 2.6 1 3.4 3.8 0 5.8zM20 14.5c-1.4-1.4 1.1-2.7 0-4.6 2.1.8 2.7 3 0 4.6z" style="fill:var(--ia);stroke:var(--ia)"/></symbol>
+  <symbol id="p-moringa" viewBox="0 0 32 32"><path d="M16 29.5V7"/><ellipse cx="11.6" cy="24" rx="3.4" ry="1.8" transform="rotate(-20 11.6 24)"/><ellipse cx="20.4" cy="24" rx="3.4" ry="1.8" transform="rotate(20 20.4 24)"/><ellipse cx="11.6" cy="18.5" rx="3.4" ry="1.8" transform="rotate(-20 11.6 18.5)"/><ellipse cx="20.4" cy="18.5" rx="3.4" ry="1.8" transform="rotate(20 20.4 18.5)"/><ellipse cx="11.8" cy="13" rx="3" ry="1.6" transform="rotate(-24 11.8 13)"/><ellipse cx="20.2" cy="13" rx="3" ry="1.6" transform="rotate(24 20.2 13)"/><ellipse cx="16" cy="5.2" rx="1.9" ry="3.2" style="fill:var(--ia);stroke:var(--ia)"/></symbol>
+  <symbol id="p-hibiscus" viewBox="0 0 32 32"><path d="M16 29c-5.2 0-8.4-4-8.4-8.3 0-2 .6-3.7 1.7-5.2L7.6 7.8l4.8 3.9L16 3.5l3.6 8.2 4.8-3.9-1.7 7.7c1.1 1.5 1.7 3.2 1.7 5.2 0 4.3-3.2 8.3-8.4 8.3z"/><path d="M16 29c-2 0-3.3-3.2-3.3-6.6S14 16.6 16 15.6c2 1 3.3 3.4 3.3 6.8S18 29 16 29z" style="fill:var(--ia);stroke:var(--ia)"/></symbol>
+  <symbol id="p-cassava" viewBox="0 0 32 32"><path d="M5.6 26.4c-2-2-1-5 2-8L18.8 7.2c3-3 6.2-3.6 7.6-2.2s.8 4.6-2.2 7.6L13 23.8c-3 3-5.4 4.6-7.4 2.6z"/><path d="M10.6 16.6l3.2 3.2M14.8 12.4l3.2 3.2M19 8.2l3.2 3.2"/><circle cx="7.5" cy="7.5" r="3.8" style="fill:var(--ia);stroke:var(--ia)"/><circle cx="7.5" cy="7.5" r="1.2" style="stroke:var(--ic-on,#17200D)"/></symbol>
+  <symbol id="p-cashew" viewBox="0 0 32 32"><path d="M12.4 3.5h7.2c2 0 3.4 2 2.9 4l-2 7.4c-.7 2.6-4.3 2.6-5 0l-2-7.4c-.5-2 1-4 2.9-4z" style="fill:var(--ia);stroke:var(--ia)"/><path d="M16.6 17.5c-3.4-.6-6.6 1.6-6.6 5.4 0 3.4 2.7 5.6 5.6 5.6 1.8 0 3-1.1 3-2.5 0-1.8-1.9-2.3-1.9-3.8 0-1.4 1.9-1.7 1.9-3.1 0-.8-.8-1.4-2-1.6z"/></symbol>
+  <symbol id="p-tigernut" viewBox="0 0 32 32"><circle cx="11" cy="12" r="6.5"/><path d="M5.2 10.6c3.6 1.6 8 1.6 11.6 0M6 15.4c3 1.2 7 1.2 10 0"/><circle cx="21.5" cy="21" r="6.5"/><path d="M15.7 19.6c3.6 1.6 8 1.6 11.6 0M16.5 24.4c3 1.2 7 1.2 10 0"/><circle cx="8.5" cy="25" r="3.8" style="fill:var(--ia);stroke:var(--ia)"/></symbol>
+</svg>
+
+<div class="page-glow" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<!-- ========== Header ========== -->
+<header class="nav" id="nav">
+  <a href="#top" class="brand" aria-label="Afrizoon home">
+    <span class="brand-mark"><svg><use href="#mark"/></svg></span>
+    <span class="brand-word">afrizoon</span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#model">Why us</a>
+    <a href="#services">Services</a>
+    <a href="#commodities">Commodities</a>
+    <a href="#process">Process</a>
+    <a href="#quality">Quality</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a href="#request" class="btn btn-lime nav-cta">Request sourcing <svg class="ic"><use href="#i-arrow"/></svg></a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#model">Why us</a><a href="#services">Services</a><a href="#commodities">Commodities</a><a href="#process">Process</a><a href="#quality">Quality</a><a href="#faq">FAQ</a>
+  <a href="#request" class="btn btn-lime">Request sourcing</a>
+</div>
+
+<main id="top">
+
+<!-- ========== Hero ========== -->
+<section class="hero">
+  <div class="hero-card">
+    <div class="hero-media" data-parallax>
+      <img src="assets/img/farmer.jpg" alt="Nigerian farmer carrying freshly harvested crop across a green field" fetchpriority="high">
+    </div>
+    <div class="hero-shade"></div>
+    <div class="hero-flake" aria-hidden="true"><svg><use href="#mark"/></svg></div>
+
+    <div class="hero-copy">
+      <p class="eyebrow eyebrow-light"><span class="dot"></span>Procurement as a service · Nigeria &amp; Africa</p>
+      <h1 class="display" data-split>
+        <span class="thin">Source Africa's finest,</span>
+        <span class="bold">without the <em>guesswork.</em></span>
+      </h1>
+      <p class="lead">Afrizoon is your super agent on the ground. We find the farmers and SMEs, check every bag, store it, pay safely, handle the paperwork and ship it to your port. You deal with one team.</p>
+      <div class="hero-actions">
+        <a href="#request" class="btn btn-lime btn-lg">Request a commodity <span class="btn-orb"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+        <a href="#process" class="btn btn-ghost-light">See how it works</a>
+      </div>
+      <ul class="hero-points">
+        <li><svg class="ic"><use href="#i-quality"/></svg>Checked before it ships</li>
+        <li><svg class="ic"><use href="#i-escrow"/></svg>Milestone payments</li>
+        <li><svg class="ic"><use href="#i-docs"/></svg>Export docs handled</li>
+      </ul>
+    </div>
+
+    <aside class="tracker glass" aria-label="Sample shipment tracker">
+      <div class="tracker-top">
+        <span class="tag">Sample tracker</span>
+        <span class="live"><i></i>Live</span>
+      </div>
+      <div class="tracker-ref">AFZ-2417 · Dried split ginger</div>
+      <div class="tracker-route"><b>18 MT</b> Kaduna <svg class="ic"><use href="#i-arrow"/></svg> Rotterdam</div>
+      <ol class="tracker-steps">
+        <li class="done"><span></span>Sourced from 42 farmers</li>
+        <li class="done"><span></span>Moisture 9.4% · passed</li>
+        <li class="done"><span></span>Warehoused in Kaduna</li>
+        <li class="now"><span></span>At Apapa port, loading</li>
+      </ol>
+      <div class="tracker-bar"><i></i></div>
+    </aside>
+  </div>
+
+  <div class="hero-cards">
+    <article class="hc hc-dark reveal">
+      <div class="hc-num"><span data-count="7">0</span>+</div>
+      <p>Export-ready commodities on day one</p>
+      <small><span class="dot"></span>Anything else, sourced on request</small>
+    </article>
+    <article class="hc hc-light reveal">
+      <div class="hc-head"><p>Paperwork we<br>take care of</p><svg class="ic ic-lg"><use href="#i-docs"/></svg></div>
+      <ul class="hc-list"><li>Phytosanitary</li><li>Cert. of Origin</li><li>NEPC</li><li>Lab reports</li><li>Bill of Lading</li></ul>
+    </article>
+    <article class="hc hc-flow reveal">
+      <div class="flow-line"><span class="on">Source</span><i></i><span class="on">Check</span><i class="half"></i><span>Store</span><i class="off"></i><span>Ship</span></div>
+      <p>End-to-end control,<br>one accountable team</p>
+      <img src="assets/img/sack.jpg" alt="Jute sack of dried beans" loading="lazy">
+    </article>
+  </div>
+</section>
+
+<!-- ========== Sourcing hubs marquee ========== -->
+<section class="hubs" aria-label="Sourcing hubs">
+  <p class="hubs-label"><svg class="ic"><use href="#i-pin"/></svg>Sourcing hubs</p>
+  <div class="marquee"><div class="marquee-track" id="hubTrack"></div></div>
+</section>
+
+<!-- ========== Model: not a marketplace ========== -->
+<section class="section model" id="model">
+  <div class="wrap model-grid">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>Not a marketplace</p>
+      <h2 class="h2" data-split><span class="thin">We don't list suppliers.</span> <span class="bold">We become your team <em>on the ground.</em></span></h2>
+      <p class="body">Marketplaces hand you a list of strangers and wish you luck. Afrizoon takes the order, does the legwork in the field and stands behind what arrives. One contract, one contact, one standard.</p>
+      <div class="model-hours card-soft">
+        <div class="hours">
+          <span class="muted">Brief received</span>
+          <span class="active">Quote in 48 hours <svg class="ic tick"><use href="#i-check"/></svg></span>
+          <span class="muted">Samples in 7 to 10 days</span>
+        </div>
+        <p>Every request gets a dedicated sourcing lead.</p>
+      </div>
+    </div>
+
+    <div class="compare card-white reveal">
+      <div class="switch" role="tablist" aria-label="Compare">
+        <button role="tab" aria-selected="false" data-mode="market">Marketplace</button>
+        <button role="tab" aria-selected="true" data-mode="afrizoon" class="on">Afrizoon</button>
+        <span class="switch-pill"></span>
+      </div>
+      <ul class="compare-list" id="compareList"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Services bento ========== -->
+<section class="section services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>What we do</p>
+        <h2 class="h2" data-split><span class="thin">Six jobs,</span> <span class="bold">one accountable partner.</span></h2>
+      </div>
+      <p class="body narrow">You tell us what you need. We run every stage between the farm gate and your warehouse, and you see each step as it happens.</p>
+    </div>
+
+    <div class="bento">
+      <article class="tile tile-photo t-a reveal">
+        <img src="assets/img/drying.jpg" alt="Farmer spreading beans to dry in the sun" loading="lazy">
+        <div class="tile-body">
+          <span class="tile-ic"><svg class="ic"><use href="#i-sourcing"/></svg></span>
+          <h3>Sourcing</h3>
+          <p>Vetted farmer clusters and SMEs across Nigeria and West Africa. We visit, test and contract them, so you never have to.</p>
+        </div>
+      </article>
+      <article class="tile tile-lime t-b reveal">
+        <span class="tile-ic dark"><svg class="ic"><use href="#i-quality"/></svg></span>
+        <h3>Quality checks</h3>
+        <p>Moisture, grading, foreign matter and lab tests before anything leaves the warehouse.</p>
+        <img class="tile-cut" src="assets/img/moisture-meter.jpg" alt="Grain moisture meter and scale used for quality checks" loading="lazy">
+      </article>
+      <article class="tile tile-photo t-c reveal">
+        <img src="assets/img/warehouse-stack.jpg" alt="Jute sacks stacked in a commodity warehouse" loading="lazy">
+        <div class="tile-body">
+          <span class="tile-ic"><svg class="ic"><use href="#i-warehouse"/></svg></span>
+          <h3>Warehousing</h3>
+          <p>Aggregation and dry storage near the source, with stock counts you can see.</p>
+        </div>
+      </article>
+      <article class="tile tile-dark t-d reveal">
+        <span class="tile-ic lime"><svg class="ic"><use href="#i-escrow"/></svg></span>
+        <h3>Safe payment</h3>
+        <p>Pay in milestones tied to checks, not promises. We settle farmers locally in naira.</p>
+        <div class="milestones">
+          <div><b>30%</b><span>On contract</span></div>
+          <div><b>50%</b><span>After QC</span></div>
+          <div><b>20%</b><span>On B/L</span></div>
+        </div>
+      </article>
+      <article class="tile tile-cream t-e reveal">
+        <span class="tile-ic"><svg class="ic"><use href="#i-docs"/></svg></span>
+        <h3>Documentation</h3>
+        <p>Every certificate and permit, filed correctly and on time.</p>
+        <ul class="doc-chips"><li>Phytosanitary</li><li>Origin</li><li>Fumigation</li><li>NXP / NEPC</li><li>Packing list</li><li>Invoice</li></ul>
+      </article>
+      <article class="tile tile-photo t-f reveal">
+        <img src="assets/img/ship.jpg" alt="Container ship being loaded at a port" loading="lazy">
+        <div class="tile-body">
+          <span class="tile-ic"><svg class="ic"><use href="#i-ship"/></svg></span>
+          <h3>Logistics</h3>
+          <p>Haulage, container stuffing and freight booking. FOB Lagos or CIF to your port.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Commodities ========== -->
+<section class="section commodities" id="commodities">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>Commodities</p>
+        <h2 class="h2" data-split><span class="thin">Ready to source</span> <span class="bold">this season.</span></h2>
+      </div>
+      <div class="chips" id="filters" role="tablist" aria-label="Filter commodities">
+        <button class="chip on" data-f="all">All</button>
+        <button class="chip" data-f="spice">Spices &amp; roots</button>
+        <button class="chip" data-f="botanical">Botanicals</button>
+        <button class="chip" data-f="nut">Nuts</button>
+        <button class="chip" data-f="tuber">Tubers</button>
+        <button class="chip" data-f="energy">Energy</button>
+      </div>
+    </div>
+    <div class="products" id="products"></div>
+  </div>
+</section>
+
+<!-- ========== Process ========== -->
+<section class="section process" id="process">
+  <div class="wrap">
+    <div class="section-head light">
+      <div>
+        <p class="eyebrow eyebrow-light"><span class="dot"></span>How it works</p>
+        <h2 class="h2" data-split><span class="thin">From farm gate</span> <span class="bold">to your port.</span></h2>
+      </div>
+      <a href="#request" class="btn btn-lime">Start a request <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="steps" id="steps">
+      <div class="steps-line"><i id="stepsFill"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Quality ========== -->
+<section class="section quality" id="quality">
+  <div class="wrap quality-grid">
+    <div class="q-media reveal">
+      <img src="assets/img/hand-beans.jpg" alt="Hand lifting dried produce from a heap to inspect it" loading="lazy">
+      <div class="q-badge glass">
+        <svg class="ic"><use href="#i-lab"/></svg>
+        <div><b>Your inspector or ours</b><span>Independent agencies welcome at loading</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow"><span class="dot"></span>Quality control</p>
+      <h2 class="h2" data-split><span class="thin">Checked by hand.</span> <span class="bold">Proven on paper.</span></h2>
+      <p class="body">Every lot is sampled at aggregation and again before the container is sealed. You get the numbers, photos and lab reports before you release the next payment.</p>
+      <ul class="q-checks">
+        <li><svg class="ic"><use href="#i-moisture"/></svg><div><b>Moisture</b><span>Metered per lot against your spec</span></div><em class="meter" style="--v:.86"></em></li>
+        <li><svg class="ic"><use href="#i-quality"/></svg><div><b>Foreign matter</b><span>Sieved, sorted, re-bagged</span></div><em class="meter" style="--v:.94"></em></li>
+        <li><svg class="ic"><use href="#i-lab"/></svg><div><b>Lab analysis</b><span>Aflatoxin, microbial, pesticide on request</span></div><em class="meter" style="--v:.78"></em></li>
+        <li><svg class="ic"><use href="#i-phyto"/></svg><div><b>Fumigation</b><span>Certified before stuffing</span></div><em class="meter" style="--v:1"></em></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Estimator ========== -->
+<section class="section estimator" id="estimator">
+  <div class="wrap est-grid">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>Plan your order</p>
+      <h2 class="h2" data-split><span class="thin">How much fits</span> <span class="bold">in a container?</span></h2>
+      <p class="body">Pick a commodity and a volume to see roughly how many containers you need and how long sourcing usually takes. Your sourcing lead confirms the exact numbers in your quote.</p>
+      <ul class="est-notes">
+        <li><svg class="ic"><use href="#i-box"/></svg>Bagged in jute, PP or kraft to your spec</li>
+        <li><svg class="ic"><use href="#i-clock"/></svg>Samples dispatched by courier first</li>
+      </ul>
+    </div>
+    <div class="calc reveal">
+      <div class="calc-leaf" aria-hidden="true"><svg><use href="#mark"/></svg></div>
+      <label class="calc-label" for="estCommodity">Commodity</label>
+      <div class="select-wrap"><select id="estCommodity"></select></div>
+      <div class="calc-row">
+        <label class="calc-label" for="estQty">Volume</label>
+        <output id="estQtyOut">40 MT</output>
+      </div>
+      <input type="range" id="estQty" min="5" max="500" step="5" value="40">
+      <div class="calc-label">Delivery terms</div>
+      <div class="seg" id="estTerms">
+        <button class="on" data-t="FOB">FOB Lagos</button>
+        <button data-t="CIF">CIF your port</button>
+      </div>
+      <div class="calc-out">
+        <div><span>Containers</span><b id="estCont">3 × 20ft</b></div>
+        <div><span>Typical lead time</span><b id="estLead">4 to 6 weeks</b></div>
+      </div>
+      <p class="calc-foot" id="estFoot">Approximate. Loads vary with packing and grade.</p>
+      <a href="#request" class="btn btn-dark btn-block" id="estCta">Get an exact quote <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Promise band ========== -->
+<section class="promise">
+  <div class="promise-card">
+    <img src="assets/img/warehouse-load.jpg" alt="Warehouse team loading sacks of produce" loading="lazy" data-parallax-img>
+    <div class="promise-shade"></div>
+    <blockquote>
+      <svg class="promise-mark"><use href="#mark"/></svg>
+      <p data-split><span class="thin">Every bag we ship carries our name.</span> <span class="bold">So we check it like it carries <em>yours.</em></span></p>
+      <cite>The Afrizoon promise</cite>
+    </blockquote>
+    <div class="promise-stats">
+      <div><b>1</b><span>contract and contact</span></div>
+      <div><b>6</b><span>stages managed</span></div>
+      <div><b>48h</b><span>quote turnaround</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Request form ========== -->
+<section class="section request" id="request">
+  <div class="wrap req-grid">
+    <div class="req-intro">
+      <p class="eyebrow"><span class="dot"></span>Sourcing request</p>
+      <h2 class="h2" data-split><span class="thin">Tell us what</span> <span class="bold">you need.</span></h2>
+      <p class="body">Something not on our list? Describe it. Shea butter, sesame, gum arabic, dried chilli, black soap, crafts: if it is made or grown in Africa, we can find it.</p>
+      <div class="req-side">
+        <div class="req-step-list">
+          <div><span>01</span>We read your brief and assign a sourcing lead</div>
+          <div><span>02</span>You get a quote, specs and lead time in 48 hours</div>
+          <div><span>03</span>Approve samples, then we start sourcing</div>
+        </div>
+        <div class="req-photos">
+          <img src="assets/img/shea.jpg" alt="Shea nuts in a jute sack" loading="lazy">
+          <img src="assets/img/sesame.jpg" alt="Close up of sesame seeds" loading="lazy">
+          <img src="assets/img/tigernut-market.jpg" alt="Heap of tiger nuts at a market" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <form class="req-form card-white" id="reqForm" novalidate>
+      <div class="form-progress">
+        <button type="button" class="fp on" data-go="0"><i>1</i>Product</button>
+        <button type="button" class="fp" data-go="1"><i>2</i>Volume &amp; delivery</button>
+        <button type="button" class="fp" data-go="2"><i>3</i>Your details</button>
+        <span class="fp-bar"><i id="fpFill"></i></span>
+      </div>
+
+      <fieldset class="fstep on" data-step="0">
+        <legend class="sr">Product</legend>
+        <p class="f-label">What do you want to source?</p>
+        <div class="pick" id="pick"></div>
+        <div class="field" id="otherWrap" hidden>
+          <label for="fOther">Product name</label>
+          <input id="fOther" name="other_product" placeholder="e.g. Sesame seeds, Shea butter, Gum arabic">
+        </div>
+        <div class="field">
+          <label for="fSpec">Specification &amp; grade</label>
+          <textarea id="fSpec" name="specification" rows="4" placeholder="Variety, grade, moisture, size, colour, organic or conventional, lab tests you need…"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="fPack">Packaging</label>
+            <select id="fPack" name="packaging"><option value="">Choose</option><option>Jute bags</option><option>PP woven bags</option><option>Kraft paper bags</option><option>Cartons</option><option>Bulk</option><option>Private label / retail</option><option>Not sure yet</option></select>
+          </div>
+          <div class="field">
+            <label for="fSample">Need samples first?</label>
+            <select id="fSample" name="samples"><option>Yes, send samples</option><option>No, go straight to order</option></select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="fstep" data-step="1">
+        <legend class="sr">Volume and delivery</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="fQty">Quantity *</label>
+            <input id="fQty" name="quantity" type="number" min="0" step="any" placeholder="e.g. 40" required>
+          </div>
+          <div class="field">
+            <label for="fUnit">Unit</label>
+            <select id="fUnit" name="unit"><option>Metric tonnes</option><option>20ft containers</option><option>40ft containers</option><option>Kilograms</option></select>
+          </div>
+        </div>
+        <p class="f-label">How often?</p>
+        <div class="seg seg-light" data-name="frequency">
+          <button type="button" class="on">One-off</button><button type="button">Monthly</button><button type="button">Quarterly</button><button type="button">Trial first</button>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="fPort">Destination port / city *</label>
+            <input id="fPort" name="destination" placeholder="e.g. Rotterdam, Netherlands" required>
+          </div>
+          <div class="field">
+            <label for="fTerms">Incoterm</label>
+            <select id="fTerms" name="incoterm"><option>FOB Lagos</option><option>CIF</option><option>CFR</option><option>DAP / DDP</option><option>EXW</option><option>Not sure, advise me</option></select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="fDate">Target delivery</label>
+            <input id="fDate" name="target_date" type="month">
+          </div>
+          <div class="field">
+            <label for="fBudget">Target price (optional)</label>
+            <input id="fBudget" name="target_price" placeholder="e.g. USD 2,100 / MT">
+          </div>
+        </div>
+        <p class="f-label">Documents you need</p>
+        <div class="checks">
+          <label><input type="checkbox" name="docs" value="Phytosanitary" checked><span>Phytosanitary</span></label>
+          <label><input type="checkbox" name="docs" value="Certificate of Origin" checked><span>Cert. of Origin</span></label>
+          <label><input type="checkbox" name="docs" value="Lab analysis"><span>Lab analysis</span></label>
+          <label><input type="checkbox" name="docs" value="Fumigation"><span>Fumigation</span></label>
+          <label><input type="checkbox" name="docs" value="Organic cert"><span>Organic cert.</span></label>
+          <label><input type="checkbox" name="docs" value="Third-party inspection"><span>3rd-party inspection</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="fstep" data-step="2">
+        <legend class="sr">Your details</legend>
+        <div class="field-row">
+          <div class="field"><label for="fName">Full name *</label><input id="fName" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="fCompany">Company *</label><input id="fCompany" name="company" autocomplete="organization" required></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="fEmail">Work email *</label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="fPhone">Phone / WhatsApp</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="+44 …"></div>
+        </div>
+        <div class="field"><label for="fCountry">Country *</label><input id="fCountry" name="country" autocomplete="country-name" required></div>
+        <div class="field"><label for="fNotes">Anything else?</label><textarea id="fNotes" name="notes" rows="3" placeholder="Certifications, buyer requirements, timelines…"></textarea></div>
+        <label class="consent"><input type="checkbox" id="fConsent" required><span>I agree that Afrizoon may contact me about this request.</span></label>
+      </fieldset>
+
+      <div class="form-nav">
+        <button type="button" class="btn btn-quiet" id="fBack" hidden>Back</button>
+        <p class="f-error" id="fError" role="alert"></p>
+        <button type="button" class="btn btn-dark" id="fNext">Continue <svg class="ic"><use href="#i-arrow"/></svg></button>
+        <button type="submit" class="btn btn-lime" id="fSubmit" hidden>Send request <svg class="ic"><use href="#i-arrow"/></svg></button>
+      </div>
+
+      <div class="form-done" id="formDone" hidden>
+        <div class="done-flake"><svg><use href="#mark"/></svg></div>
+        <h3>Request received</h3>
+        <p>Your reference is <b id="refId">AFZ-0000</b>. A sourcing lead will reply within 48 hours.</p>
+        <div class="done-actions" id="doneActions"></div>
+        <button type="button" class="btn btn-quiet" id="newReq">Make another request</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="section faq" id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <h2 class="h2" data-split><span class="thin">Frequently</span> <span class="bold">asked questions</span></h2>
+      <p class="body">Clear answers about how we source, check, pay and ship.</p>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ========== CTA ========== -->
+<section class="cta">
+  <div class="wrap cta-inner">
+    <h2 class="h2" data-split><span class="thin">Speak to a</span> <span class="bold">sourcing lead.</span></h2>
+    <p class="body">Share your spec and volume. We will come back with suppliers checked, samples ready and a price you can plan around.</p>
+    <div class="cta-row">
+      <div class="leads" aria-hidden="true">
+        <span style="--i:0"><svg class="ic"><use href="#p-ginger"/></svg></span>
+        <span style="--i:1"><svg class="ic"><use href="#p-hibiscus"/></svg></span>
+        <span style="--i:2"><svg class="ic"><use href="#p-cashew"/></svg></span>
+        <span style="--i:3"><svg class="ic"><use href="#p-moringa"/></svg></span>
+      </div>
+      <a href="#request" class="btn btn-dark btn-lg">Request sourcing <span class="btn-orb lime"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="foot-card">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#top" class="brand light"><span class="brand-mark"><svg><use href="#mark"/></svg></span><span class="brand-word">afrizoon</span></a>
+        <p>Procurement as a service for African agro commodities and local products. Sourced, checked, stored, paid, documented and shipped.</p>
+      </div>
+      <div class="foot-cols">
+        <div><h4>Company</h4><a href="#model">Why Afrizoon</a><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a></div>
+        <div><h4>Commodities</h4><a href="#commodities">Ginger</a><a href="#commodities">Hibiscus</a><a href="#commodities">Cashew nuts</a><a href="#commodities">On request</a></div>
+        <div><h4>Contact</h4><a href="#" data-email>hello@afrizoon.com</a><span>Lagos, Nigeria</span><a href="#request">Start a request</a></div>
+      </div>
+    </div>
+    <div class="foot-word" aria-hidden="true">afrizoon</div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Afrizoon. All rights reserved.</span>
+      <a href="credits.html">Photo credits</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
