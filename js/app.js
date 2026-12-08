@@ -26,6 +26,22 @@ const PRODUCTS = [
 ];
 const ON_REQUEST = ['Sesame seeds','Shea butter','Gum arabic','Dried chilli','Soybeans','Cocoa beans','Palm kernel','Black soap','Garri','Crafts'];
 const HUBS = [['Kaduna','ginger'],['Kano','hibiscus'],['Oyo','cashew'],['Benue','cassava'],['Kogi','cashew'],['Katsina','tiger nuts'],['Jigawa','hibiscus'],['Kwara','charcoal'],['Ogun','cassava'],['Niger','tiger nuts'],['Enugu','cashew'],['Plateau','moringa'],['Ghana','shea'],["Côte d'Ivoire",'cashew']];
+const PARTNERS = [
+  ['Maersk','Shipping line','wide'],['MSC','Shipping line','wide'],['CMA CGM','Shipping line','wide'],['Hapag-Lloyd','Shipping line',''],
+  ['COSCO Shipping','Shipping line',''],['ONE','Shipping line','wide'],['Grimaldi','Shipping line','serif'],['DHL','Courier, samples','wide'],
+  ['FedEx','Courier, samples',''],['UPS','Courier, samples','wide'],['SGS','Inspection','wide'],['Intertek','Inspection',''],
+  ['Bureau Veritas','Inspection','serif'],['Cotecna','Inspection',''],['Lekki Deep Sea Port','Port of loading',''],['Apapa','Port of loading','serif'],
+  ['Tin Can Island','Port of loading',''],['Onne','Port of loading','serif']
+];
+const GALLERY = [
+  ['drying.jpg','Farm gate','Aggregating at the source','We buy from vetted farmer clusters and dry produce on clean, raised surfaces.','Farmer spreading beans to dry'],
+  ['hand-beans.jpg','Sorting','Sorted by hand','Lots are picked over for stones, husks and damaged pieces before bagging.','Hand lifting dried beans to inspect them'],
+  ['moisture-meter.jpg','Quality','Tested lot by lot','Moisture is metered against your spec, and samples go to the lab.','Moisture meter and scale'],
+  ['warehouse-bag.jpg','Packing','Bagged to your spec','Jute, PP or kraft, weighed, sewn and marked with your lot codes.','Workers opening and filling jute sacks'],
+  ['warehouse-load.jpg','Storage','Stored dry and counted','Stock sits in ventilated warehouses near the source, counted and logged.','Team carrying sacks in a warehouse'],
+  ['charcoal-bags.jpg','Aggregation','Bulked in our hubs','Small lots from many producers become one consistent export volume.','Rows of filled charcoal bags in a yard'],
+  ['port-lekki.jpg','Export','Loaded at Lagos ports','Containers are stuffed, sealed and moved to Lekki, Apapa or Tin Can.','Aerial view of Lekki Deep Sea Port']
+];
 const COMPARE = {
   afrizoon: [
     ['One sourcing lead, start to finish','A named person who answers for your order'],
@@ -65,6 +81,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const ARW = '<svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg>';
 const arrows = (root = document) => $$('i.arw:empty', root).forEach(i => (i.innerHTML = ARW));
+const marks = () => {}; // point markers are plain CSS dots
 const G = window.gsap, ST = window.ScrollTrigger;
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -72,7 +89,11 @@ const anim = !!(G && ST) && !REDUCE;
 if (G && ST) G.registerPlugin(ST);
 
 /* ================= Render ================= */
-$('#hubTrack').innerHTML = [...HUBS, ...HUBS].map(([s, p]) => `<span><svg><use href="#flake"/></svg><b>${s}</b> ${p}</span>`).join('');
+const pt = PARTNERS.map(([n, k, c]) => `<span class="pt ${c}"><b>${n}</b><small>${k}</small></span>`).join('');
+$('#partnerTrack').innerHTML = pt + pt;
+const hb = HUBS.map(([s, p]) => `<span class="hub"><i class="gm"></i><b>${s}</b> ${p}</span>`).join('');
+$('#hubTrack').innerHTML = hb + hb;
+$('#groundTrack').innerHTML = GALLERY.map(([img, tag, t, d, alt]) => `<article class="gcard"><img src="assets/img/${img}" alt="${alt}" loading="lazy"><span class="tag">${tag}</span><i class="gm"></i><h3>${t}</h3><p>${d}</p></article>`).join('');
 
 $('#products').innerHTML = PRODUCTS.map(p => `
   <article class="pcard" data-cat="${p.cat}" data-tilt>
@@ -97,7 +118,7 @@ $('#products').innerHTML = PRODUCTS.map(p => `
 $('#steps').insertAdjacentHTML('beforeend', STEPS.map(([t, p, time], i) => `
   <div class="step" data-reveal>
     <span class="step-dot"></span>
-    <div class="step-card"><span class="step-num">0${i + 1}</span><h3>${t}</h3><p>${p}</p><span class="step-time">${time}</span></div>
+    <div class="step-card"><i class="gm"></i><h3>${t}</h3><p>${p}</p><span class="step-time">${time}</span></div>
   </div>`).join(''));
 
 $('#faqList').innerHTML = FAQS.map(([q, a], i) => `
@@ -117,7 +138,8 @@ const compareCard = $('.compare'), sw = $('.switch');
 function setMode(mode, first) {
   sw.dataset.mode = mode; compareCard.dataset.mode = mode;
   $$('.switch button').forEach(b => { const on = b.dataset.mode === mode; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-  $('#compareList').innerHTML = COMPARE[mode].map(([b, s], i) => `<li><span class="cn">0${i + 1}</span><div><b>${b}</b><small>${s}</small></div></li>`).join('');
+  $('#compareList').innerHTML = COMPARE[mode].map(([b, s], i) => `<li><i class="gm"></i><div><b>${b}</b><small>${s}</small></div></li>`).join('');
+  marks($('#compareList'));
   if (anim && !first) G.from('#compareList li', { x: mode === 'afrizoon' ? 40 : -40, opacity: 0, duration: .7, ease: 'expo.out', stagger: .06 });
 }
 $$('.switch button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
@@ -238,7 +260,7 @@ $('#newReq').addEventListener('click', () => { $('#reqForm').reset(); chosen.cle
 
 $$('[data-email]').forEach(a => { a.href = 'mailto:' + CONFIG.email; a.textContent = CONFIG.email; });
 $('#year').textContent = new Date().getFullYear();
-arrows();
+arrows(); marks();
 
 /* ================= Nav ================= */
 const nav = $('#nav'), burger = $('#burger'), menu = $('#mobileMenu');
@@ -256,6 +278,13 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60),
 function typewriter() {
   const el = $('.tw'); if (!el) return;
   const words = JSON.parse(el.dataset.words); let wi = 0, ci = words[0].length, del = true;
+  const size = () => {
+    const m = document.createElement('span'); m.className = 'tw'; m.style.cssText = 'position:absolute;visibility:hidden;width:auto';
+    el.parentElement.append(m);
+    const w = Math.max(...words.map(x => { m.textContent = x; return m.getBoundingClientRect().width; }));
+    m.remove(); el.style.width = Math.ceil(w + 8) + 'px';
+  };
+  size(); addEventListener('resize', size); document.fonts && document.fonts.ready.then(size);
   const step = () => {
     const w = words[wi];
     if (del) { ci--; el.textContent = w.slice(0, ci); if (ci <= 0) { del = false; wi = (wi + 1) % words.length; return setTimeout(step, 350); } setTimeout(step, 40); }
@@ -319,7 +348,7 @@ if (!anim) {
   G.set('.hero h1 .thin', { opacity: 0, y: 30 });
   G.set('[data-hero-fade]', { opacity: 0, y: 30 });
   G.set('.tracker', { opacity: 0, y: 40 });
-  G.set('.hero-card', { clipPath: 'inset(8% 6% 8% 6% round 60px)' });
+  G.set('.hero-card', { clipPath: 'inset(7% 5% 7% 5% round 48px)' });
   G.set('#heroImg', { scale: 1.3 });
 
   /* preloader, then hero intro */
@@ -329,7 +358,7 @@ if (!anim) {
     .to('.pre-line i', { width: '100%', duration: 1, ease: 'power2.inOut' }, '-=.4')
     .to('.pre-mark', { rotate: 120, duration: .8, ease: 'expo.inOut' }, '-=.6')
     .to('#preloader', { yPercent: -100, duration: 1, ease: 'expo.inOut', onComplete: finishLoad })
-    .to('.hero-card', { clipPath: 'inset(0% 0% 0% 0% round 34px)', duration: 1.4, ease: 'expo.out' }, '-=.55')
+    .to('.hero-card', { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.4, ease: 'expo.out' }, '-=.55')
     .to('#heroImg', { scale: 1, duration: 2.2, ease: 'expo.out' }, '<')
     .to('.hero h1 .thin', { opacity: 1, y: 0, duration: 1, ease: 'expo.out' }, '<.25')
     .to('.hero h1 .split-word', { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: .06 }, '<.1')
@@ -357,8 +386,30 @@ if (!anim) {
   /* cards open from an inset as they enter */
   $$('[data-clip]').forEach(el => G.fromTo(el, { clipPath: 'inset(6% 5% 6% 5% round 48px)' }, { clipPath: 'inset(0% 0% 0% 0% round 34px)', ease: 'none', scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 35%', scrub: .6 } }));
 
-  /* hubs band tilts as it passes */
-  G.fromTo('#band', { rotate: -4 }, { rotate: 1.5, ease: 'none', scrollTrigger: { trigger: '.band-wrap', start: 'top bottom', end: 'bottom top', scrub: true } });
+  /* moving rows: drift on their own, speed up and flip with scroll direction */
+  $('.network').classList.add('gsap');
+  const rows = $$('.network .marquee').map(m => {
+    const dir = +m.dataset.dir, track = $('.marquee-track', m);
+    const tw = dir > 0 ? G.to(track, { xPercent: -50, duration: 55, ease: 'none', repeat: -1 })
+                       : G.fromTo(track, { xPercent: -50 }, { xPercent: 0, duration: 55, ease: 'none', repeat: -1 });
+    return tw;
+  });
+  ST.create({ trigger: '.network', start: 'top bottom', end: 'bottom top', onUpdate: self => {
+    const boost = Math.min(Math.abs(self.getVelocity()) / 220, 6);
+    rows.forEach(tw => { G.to(tw, { timeScale: self.direction * (1 + boost), duration: .25, overwrite: true }); G.to(tw, { timeScale: self.direction, duration: 1.2, delay: .25, overwrite: false }); });
+  } });
+  G.from('.pt', { y: 30, opacity: 0, duration: .9, ease: 'expo.out', stagger: .03, scrollTrigger: { trigger: '.network', start: 'top 85%', once: true } });
+
+  /* gallery: pinned horizontal scroll on large screens */
+  ST.matchMedia({
+    '(min-width: 901px)': () => {
+      const track = $('#groundTrack');
+      const dist = () => track.scrollWidth - innerWidth;
+      const t = G.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#ground', start: 'top top', end: () => '+=' + dist(), pin: '.ground-pin', scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 } });
+      $$('.gcard img').forEach(img => G.fromTo(img, { xPercent: 8, scale: 1.18 }, { xPercent: -8, scale: 1.18, ease: 'none', scrollTrigger: { trigger: img.parentElement, containerAnimation: t, start: 'left right', end: 'right left', scrub: true } }));
+    }
+  });
+  G.from('.gcard', { y: 80, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '#ground', start: 'top 70%', once: true } });
   /* rotating stamp */
   G.to('.stamp', { rotate: 360, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top bottom', end: 'bottom top', scrub: 1 } });
 
