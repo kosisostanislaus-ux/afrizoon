@@ -26,22 +26,6 @@ const PRODUCTS = [
 ];
 const ON_REQUEST = ['Sesame seeds','Shea butter','Gum arabic','Dried chilli','Soybeans','Cocoa beans','Palm kernel','Black soap','Garri','Crafts'];
 const HUBS = [['Kaduna','ginger'],['Kano','hibiscus'],['Oyo','cashew'],['Benue','cassava'],['Kogi','cashew'],['Katsina','tiger nuts'],['Jigawa','hibiscus'],['Kwara','charcoal'],['Ogun','cassava'],['Niger','tiger nuts'],['Enugu','cashew'],['Plateau','moringa'],['Ghana','shea'],["Côte d'Ivoire",'cashew']];
-const PARTNERS = [
-  ['Maersk','Shipping line','wide'],['MSC','Shipping line','wide'],['CMA CGM','Shipping line','wide'],['Hapag-Lloyd','Shipping line',''],
-  ['COSCO Shipping','Shipping line',''],['ONE','Shipping line','wide'],['Grimaldi','Shipping line','serif'],['DHL','Courier, samples','wide'],
-  ['FedEx','Courier, samples',''],['UPS','Courier, samples','wide'],['SGS','Inspection','wide'],['Intertek','Inspection',''],
-  ['Bureau Veritas','Inspection','serif'],['Cotecna','Inspection',''],['Lekki Deep Sea Port','Port of loading',''],['Apapa','Port of loading','serif'],
-  ['Tin Can Island','Port of loading',''],['Onne','Port of loading','serif']
-];
-const GALLERY = [
-  ['drying.jpg','Farm gate','Aggregating at the source','We buy from vetted farmer clusters and dry produce on clean, raised surfaces.','Farmer spreading beans to dry'],
-  ['hand-beans.jpg','Sorting','Sorted by hand','Lots are picked over for stones, husks and damaged pieces before bagging.','Hand lifting dried beans to inspect them'],
-  ['moisture-meter.jpg','Quality','Tested lot by lot','Moisture is metered against your spec, and samples go to the lab.','Moisture meter and scale'],
-  ['warehouse-bag.jpg','Packing','Bagged to your spec','Jute, PP or kraft, weighed, sewn and marked with your lot codes.','Workers opening and filling jute sacks'],
-  ['warehouse-load.jpg','Storage','Stored dry and counted','Stock sits in ventilated warehouses near the source, counted and logged.','Team carrying sacks in a warehouse'],
-  ['charcoal-bags.jpg','Aggregation','Bulked in our hubs','Small lots from many producers become one consistent export volume.','Rows of filled charcoal bags in a yard'],
-  ['port-lekki.jpg','Export','Loaded at Lagos ports','Containers are stuffed, sealed and moved to Lekki, Apapa or Tin Can.','Aerial view of Lekki Deep Sea Port']
-];
 const COMPARE = {
   afrizoon: [
     ['One sourcing lead, start to finish','A named person who answers for your order'],
@@ -89,11 +73,8 @@ const anim = !!(G && ST) && !REDUCE;
 if (G && ST) G.registerPlugin(ST);
 
 /* ================= Render ================= */
-const pt = PARTNERS.map(([n, k, c]) => `<span class="pt ${c}"><b>${n}</b><small>${k}</small></span>`).join('');
-$('#partnerTrack').innerHTML = pt + pt;
 const hb = HUBS.map(([s, p]) => `<span class="hub"><i class="gm"></i><b>${s}</b> ${p}</span>`).join('');
 $('#hubTrack').innerHTML = hb + hb;
-$('#groundTrack').innerHTML = GALLERY.map(([img, tag, t, d, alt]) => `<article class="gcard"><img src="assets/img/${img}" alt="${alt}" loading="lazy"><span class="tag">${tag}</span><i class="gm"></i><h3>${t}</h3><p>${d}</p></article>`).join('');
 
 $('#products').innerHTML = PRODUCTS.map(p => `
   <article class="pcard" data-cat="${p.cat}" data-tilt>
@@ -398,18 +379,7 @@ if (!anim) {
     const boost = Math.min(Math.abs(self.getVelocity()) / 220, 6);
     rows.forEach(tw => { G.to(tw, { timeScale: self.direction * (1 + boost), duration: .25, overwrite: true }); G.to(tw, { timeScale: self.direction, duration: 1.2, delay: .25, overwrite: false }); });
   } });
-  G.from('.pt', { y: 30, opacity: 0, duration: .9, ease: 'expo.out', stagger: .03, scrollTrigger: { trigger: '.network', start: 'top 85%', once: true } });
-
-  /* gallery: pinned horizontal scroll on large screens */
-  ST.matchMedia({
-    '(min-width: 901px)': () => {
-      const track = $('#groundTrack');
-      const dist = () => track.scrollWidth - innerWidth;
-      const t = G.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#ground', start: 'top top', end: () => '+=' + dist(), pin: '.ground-pin', scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 } });
-      $$('.gcard img').forEach(img => G.fromTo(img, { xPercent: 8, scale: 1.18 }, { xPercent: -8, scale: 1.18, ease: 'none', scrollTrigger: { trigger: img.parentElement, containerAnimation: t, start: 'left right', end: 'right left', scrub: true } }));
-    }
-  });
-  G.from('.gcard', { y: 80, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '#ground', start: 'top 70%', once: true } });
+  
   /* rotating stamp */
   G.to('.stamp', { rotate: 360, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top bottom', end: 'bottom top', scrub: 1 } });
 
