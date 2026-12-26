@@ -16,7 +16,7 @@
  {
   "file": "charcoal.jpg",
   "title": "File:Wood charcoal.jpg",
-  "artist": "SarKaLay \u1005\u102c\u1000\u101c\u1031\u1038",
+  "artist": "SarKaLay စာကလေး",
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File%3AWood_charcoal.jpg"
  },
@@ -93,7 +93,7 @@
  {
   "file": "cashew-apple.jpg",
   "title": "File:Anacardium occidentale from Margarita island.jpg",
-  "artist": "Wilfredo Rodr\u00edguez (Wilfredor)",
+  "artist": "Wilfredo Rodríguez (Wilfredor)",
   "license": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File%3AAnacardium_occidentale_from_Margarita_island.jpg"
  },
@@ -107,7 +107,7 @@
  {
   "file": "tigernut-market.jpg",
   "title": "File:Cyperus esculentus MS 4388.jpg",
-  "artist": "Marco Schmidt <a rel=\"nofollow\" class=\"external autonumber\" href=\"http://www.senckenberg.de/root/index.php?page",
+  "artist": "Marco Schmidt",
   "license": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File%3ACyperus_esculentus_MS_4388.jpg"
  },
@@ -205,7 +205,7 @@
  {
   "file": "port-hero.jpg",
   "title": "File:London Gateway Container Terminal at Sunset - geograph.org.uk - 4694001.jpg",
-  "artist": "Christine Matthews\u00a0<a href=\"//commons.wi",
+  "artist": "Christine Matthews",
   "license": "CC BY-SA 2.0",
   "source": "https://commons.wikimedia.org/wiki/File%3ALondon_Gateway_Container_Terminal_at_Sunset_-_geograph.org.uk_-_4694001.jpg"
  },
@@ -222,5 +222,19 @@
   "artist": "Icepinner",
   "license": "CC BY 4.0",
   "source": "https://commons.wikimedia.org/wiki/File%3ACrepuscular_rays_at_Pasir_Panjang_Container_Terminal.png"
+ },
+ {
+  "file": "ginger-dried.jpg",
+  "title": "Dried ginger pieces",
+  "artist": "mbigul",
+  "license": "CC0",
+  "source": "https://wordpress.org/photos/photo/3006927455/"
+ },
+ {
+  "file": "cassava-dried.jpg",
+  "title": "File:Atakora-Manioc séché.jpg",
+  "artist": "Ji-Elle",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Atakora-Manioc_s%C3%A9ch%C3%A9.jpg"
  }
 ]
